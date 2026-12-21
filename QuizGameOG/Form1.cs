@@ -4,12 +4,11 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace QuizGameOG
+namespace lightweight_quiz
 {
     public partial class Form1 : Form
     {
@@ -17,12 +16,11 @@ namespace QuizGameOG
         int questionNumber = 1;
         int score;
         int percentage;
-        int totalQuestions;
+        int totalQuestions = 5;
         public Form1()
         {
             InitializeComponent();
             askQuestion(questionNumber);
-            totalQuestions = 5;
         }
         private void checkAnswerEvent(object sender, EventArgs e)
         {
@@ -34,82 +32,98 @@ namespace QuizGameOG
             }
             if (questionNumber == totalQuestions)
             {
-                // work out the percentage
                 percentage = (int)Math.Round((double)(score * 100) / totalQuestions);
+
                 MessageBox.Show(
-                    "Quiz ist Zuende!" + Environment.NewLine +
+                    "Quiz ist zu Ende!" + Environment.NewLine +
                     "Du hast " + score + " Fragen richtig beantwortet." + Environment.NewLine +
-                    "Deine Prozentzahl " + percentage + "%" + Environment.NewLine +
-                    "Clicke OK um die Lösungen zu sehen"
-                    );
-                MessageBox.Show("Wer malte die MonaLisa? = B Leonardo Davinci" + Environment.NewLine +
+                    "Deine Prozentzahl: " + percentage + "%" + Environment.NewLine +
+                    "Klicke OK, um die Lösungen zu sehen."
+                );
+
+                MessageBox.Show(
+                    "Wer malte die Mona Lisa? = B Leonardo da Vinci" + Environment.NewLine +
                     "Was ist das seltenste Mineral? = C Kyawthuit" + Environment.NewLine +
-                    "Was kam Zuerst? Huhn oder Ei = A Ei" + Environment.NewLine +
-                    "Wer ist der beste Youtuber? = A Mrbeast" + Environment.NewLine +
-                    "Was ist das seltenste Material im Universum aus den unteren Antworten? = D Holz");
+                    "Was kam zuerst? Huhn oder Ei = A Ei" + Environment.NewLine +
+                    "Welche Buchstaben nutzt die Geometrie = B Griechische?" + Environment.NewLine +
+                    "Was ist das seltenste Material im Universum aus den unteren Antworten? = A Holz"
+                );
+
                 score = 0;
-                questionNumber = 0;
+                questionNumber = 1;
                 askQuestion(questionNumber);
+                return;
             }
+
             questionNumber++;
             askQuestion(questionNumber);
         }
         private void askQuestion(int qnum)
         {
+            btnC.Visible = true;
+            label3.Visible = true;
             switch (qnum)
             {
                 case 1:
                     lblQuestion.Text = "Wer malte die MonaLisa?";
-                    btn1.Text = "Leonardo Davinchi";
-                    btn2.Text = "Leonardo Davinci";
-                    btn3.Text = "Vincent van Gogh";
-                    btn4.Text = "Kevin Hart";
+                    btnA.Text = "Leonardo Davinchi";
+                    btnB.Text = "Leonardo Davinci";
+                    btnC.Text = "Vincent van Gogh";
                     correctAnswer = 2;
                     break;
                 case 2:
                     lblQuestion.Text = "Was ist das seltenste Mineral?";
-                    btn1.Text = "Citrin";
-                    btn2.Text = "Amethyst";
-                    btn3.Text = "Kyawthuit";
-                    btn4.Text = "Obsidian";
+                    btnA.Text = "Citrin";
+                    btnB.Text = "Amethyst";
+                    btnC.Text = "Kyawthuit";
                     correctAnswer = 3;
                     break;
                 case 3:
                     lblQuestion.Text = "Was kam Zuerst? Huhn oder Ei";
-                    btn1.Text = "Ei";
-                    btn2.Text = "Huhn";
-                    btn3.Visible = false;
+                    btnA.Text = "Ei";
+                    btnB.Text = "Huhn";
+                    btnC.Visible = false;
                     label3.Visible = false;
-                    btn4.Visible = false;
-                    label4.Visible = false;
                     correctAnswer = 1;
                     break;
 
                 case 4:
-                    btn3.Visible = true;
-                    label3.Visible = true;
-                    btn4.Visible = true;
-                    label4.Visible = true;
                     lblQuestion.Text = "Welche Buchstaben werden in der Geometrie verwendet?";
-                    btn1.Text = "Deutsche";
-                    btn2.Text = "Griechische";
-                    btn3.Text = "Englische";
-                    btn4.Text = "Französiche";
+                    btnA.Text = "Deutsche";
+                    btnB.Text = "Griechische";
+                    btnC.Text = "Englische";
                     correctAnswer = 2;
                     break;
                 case 5:
-                    lblQuestion.Text = "Was ist das seltenste Material im Universum aus den unteren Antworten?";
-                    btn1.Text = "Platinum";
-                    btn2.Text = "Gold";
-                    btn3.Text = "Nullitin";
-                    btn4.Text = "Holz";
-                    correctAnswer = 4;
+                    lblQuestion.Text = "Was ist das seltenste Material?";
+                    btnA.Text = "Holz";
+                    btnB.Text = "Platin";
+                    btnC.Text = "Nullitin";
+                    correctAnswer = 1;
                     break;
             }
+            string[] words = lblQuestion.Text.Split(' ');
+            var sb = new StringBuilder();
+
+            for (int i = 0; i < words.Length; i++)
+            {
+                if (i > 0)
+                {
+                    sb.Append(i % 3 == 0 ? "\n" : " ");
+                }
+                sb.Append(words[i]);
+            }
+            lblQuestion.Text = sb.ToString();
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
+            this.Close();
+        }
+
+        private void btnReturn_Click(object sender, EventArgs e)
+        {
+            this.DialogResult = DialogResult.OK;
             this.Close();
         }
     }

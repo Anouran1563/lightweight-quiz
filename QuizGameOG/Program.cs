@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace lightweight_quiz
+namespace QuizGameOG
 {
     internal static class Program
     {

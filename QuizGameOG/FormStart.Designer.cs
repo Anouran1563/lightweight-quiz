@@ -1,4 +1,4 @@
-﻿namespace lightweight_quiz
+﻿namespace QuizGameOG
 {
     partial class FormStart
     {

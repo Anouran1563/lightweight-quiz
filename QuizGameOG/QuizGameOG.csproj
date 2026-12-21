@@ -6,8 +6,8 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{AAA7F371-6DAF-4F87-B438-7ACC202F23A5}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <RootNamespace>lightweight_Quiz</RootNamespace>
-    <AssemblyName>lightweightQuiz</AssemblyName>
+    <RootNamespace>QuizGameOG</RootNamespace>
+    <AssemblyName>QuizGameOG</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>

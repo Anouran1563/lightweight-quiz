@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace lightweight_quiz
+namespace QuizGameOG
 {
     public partial class Form1 : Form
     {
@@ -20,8 +21,10 @@ namespace lightweight_quiz
         public Form1()
         {
             InitializeComponent();
+            Load += Form1_Load;
             askQuestion(questionNumber);
         }
+        
         private void checkAnswerEvent(object sender, EventArgs e)
         {
             var senderObject = (Button)sender;
@@ -125,6 +128,17 @@ namespace lightweight_quiz
         {
             this.DialogResult = DialogResult.OK;
             this.Close();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            string jsonPath = Path.Combine(AppContext.BaseDirectory, "questions.json");
+            if (!File.Exists(jsonPath))
+            {
+                MessageBox.Show($"Could not find file at:\n{jsonPath}", "Missing File");
+                return;
+            }
+            string jsonText = File.ReadAllText(jsonPath);
         }
     }
 }

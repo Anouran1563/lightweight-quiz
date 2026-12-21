@@ -64,7 +64,6 @@ namespace QuizGameOG
         private void askQuestion(int qnum)
         {
             btnC.Visible = true;
-            label3.Visible = true;
             switch (qnum)
             {
                 case 1:
@@ -86,7 +85,6 @@ namespace QuizGameOG
                     btnA.Text = "Ei";
                     btnB.Text = "Huhn";
                     btnC.Visible = false;
-                    label3.Visible = false;
                     correctAnswer = 1;
                     break;
 
@@ -132,13 +130,29 @@ namespace QuizGameOG
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            string jsonPath = Path.Combine(AppContext.BaseDirectory, "questions.json");
-            if (!File.Exists(jsonPath))
+            if (FormStart.dark)
             {
-                MessageBox.Show($"Could not find file at:\n{jsonPath}", "Missing File");
-                return;
+                this.BackColor = Color.DimGray;
+                foreach (Control c in this.Controls)
+                {
+                    c.BackColor = Color.DimGray;
+                }
+            }else if (!FormStart.dark)
+            {
+                this.BackColor = Color.White;
+                foreach (Control c in this.Controls)
+                {
+                    c.BackColor = Color.White;
+                }
             }
-            string jsonText = File.ReadAllText(jsonPath);
+
+            //    string jsonPath = Path.Combine(AppContext.BaseDirectory, "questions.json");
+            //if (!File.Exists(jsonPath))
+            //{
+            //    MessageBox.Show($"Could not find file at:\n{jsonPath}", "Missing File");
+            //    return;
+            //}
+            //string jsonText = File.ReadAllText(jsonPath);
         }
     }
 }

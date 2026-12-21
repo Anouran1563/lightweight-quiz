@@ -12,7 +12,7 @@ namespace QuizGameOG
 {
     public partial class FormStart : Form
     {
-        public bool dark;
+        public static bool dark;
         public FormStart()
         {
             InitializeComponent();

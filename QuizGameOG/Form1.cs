@@ -1,12 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace QuizGameOG
@@ -49,7 +42,7 @@ namespace QuizGameOG
                     "Was ist das seltenste Mineral? = C Kyawthuit" + Environment.NewLine +
                     "Was kam zuerst? Huhn oder Ei = A Ei" + Environment.NewLine +
                     "Welche Buchstaben nutzt die Geometrie = B Griechische?" + Environment.NewLine +
-                    "Was ist das seltenste Material im Universum aus den unteren Antworten? = A Holz"
+                    "Was ist das seltenste Material im Universum? = A Holz"
                 );
 
                 score = 0;
@@ -96,25 +89,13 @@ namespace QuizGameOG
                     correctAnswer = 2;
                     break;
                 case 5:
-                    lblQuestion.Text = "Was ist das seltenste Material?";
+                    lblQuestion.Text = "Was ist das seltenste Material im Universum?";
                     btnA.Text = "Holz";
                     btnB.Text = "Platin";
                     btnC.Text = "Nullitin";
                     correctAnswer = 1;
                     break;
             }
-            string[] words = lblQuestion.Text.Split(' ');
-            var sb = new StringBuilder();
-
-            for (int i = 0; i < words.Length; i++)
-            {
-                if (i > 0)
-                {
-                    sb.Append(i % 3 == 0 ? "\n" : " ");
-                }
-                sb.Append(words[i]);
-            }
-            lblQuestion.Text = sb.ToString();
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -145,14 +126,6 @@ namespace QuizGameOG
                     c.BackColor = Color.White;
                 }
             }
-
-            //    string jsonPath = Path.Combine(AppContext.BaseDirectory, "questions.json");
-            //if (!File.Exists(jsonPath))
-            //{
-            //    MessageBox.Show($"Could not find file at:\n{jsonPath}", "Missing File");
-            //    return;
-            //}
-            //string jsonText = File.ReadAllText(jsonPath);
         }
     }
 }

@@ -1,0 +1,60 @@
+{
+    "title": "lightweight quiz",
+    "questions": [
+    {
+      "id": "q_01",
+      "type": "single_choice",
+      "question": "Was ist NYM?",
+      "options": [
+        { "id": "a", "text": "notYoungMood" },
+        { "id": "b", "text": "norm PVC-Iso Mantel" },
+        { "id": "c", "text": "NordYachtMündung" }
+      ],
+      "correctOptionId": ["b"]
+    },
+    {
+      "id": "q_02",
+      "type": "single_choice",
+      "question": "Mit welcher Schaltung bläst und saugt man?",
+      "options": [
+        { "id": "a", "text": "Schützverriegelung" },
+        { "id": "b", "text": "Folgeschaltung" },
+        { "id": "c", "text": "Wendeschütz" }
+      ],
+      "correctOptionId": ["c"]
+    },
+    {
+      "id": "q_03",
+      "type": "single_choice",
+      "question": "Welches SPS-Bauteil invertiert die Eingabe?",
+      "options": [
+        { "id": "a", "text": "NOT" },
+        { "id": "b", "text": "AND" },
+        { "id": "c", "text": "NOR" }
+      ],
+      "correctOptionId": ["a"]
+    },
+    {
+      "id": "q_04",
+      "type": "single_choice",
+      "question": "Was ist ein Konjunktiv?",
+      "options": [
+        { "id": "a", "text": "Er springe" },
+        { "id": "b", "text": "Er springt" },
+        { "id": "c", "text": "Er springet" }
+      ],
+      "correctOptionId": ["a"]
+    },
+    {
+      "id": "q_05",
+      "type": "single_choice",
+      "question": "Welcher Winkel ergibt ein Dreieck?",
+      "options": [
+        { "id": "a", "text": "360" },
+        { "id": "b", "text": "180" },
+        { "id": "c", "text": "90" }
+      ],
+      "correctOptionId": ["b"]
+    }
+  ]
+}

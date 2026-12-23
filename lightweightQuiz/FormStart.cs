@@ -8,11 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace lightweight_quiz
+namespace lightweightQuiz
 {
     public partial class FormStart : Form
     {
-        public bool dark;
+        public static bool dark;
         public FormStart()
         {
             InitializeComponent();
@@ -64,14 +64,13 @@ namespace lightweight_quiz
 
         private void btnExit_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Are you sure to exit?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (DialogResult == DialogResult.Yes)
-            {
-                this.Close();
-            }
-            if (DialogResult == DialogResult.No)
-            {
+            DialogResult choice = MessageBox.Show(
+        "Are you sure to exit?",
+        "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
+            if (choice == DialogResult.Yes)
+            {
+                Environment.Exit(0);
             }
         }
     }
